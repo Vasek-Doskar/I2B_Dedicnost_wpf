@@ -1,4 +1,5 @@
 ﻿using I2B_Dedicnost_wpf.Models;
+using System.Collections.ObjectModel;
 using System.Reflection;
 using System.Windows;
 using System.Windows.Controls;
@@ -12,17 +13,14 @@ namespace I2B_Dedicnost_wpf
     /// </summary>
     public partial class MainWindow : Window
     {
+        public ObservableCollection<Zvire> Zvirata { get; set; }
         public MainWindow()
         {
+            Zvirata = new();
             InitializeComponent();
             RoletkaBarev.ItemsSource = VratBarvy();
-            
+            LW.ItemsSource = Zvirata;
         }
-
-        /// <summary>
-        /// Získání kolekce systémových barev
-        /// </summary>
-        /// <returns>Vrací List přetypovaný na objekt Barva</returns>
         private IList<Barva> VratBarvy()
         {
             return typeof(Colors).GetProperties(BindingFlags.Public | BindingFlags.Static)
@@ -36,12 +34,45 @@ namespace I2B_Dedicnost_wpf
                 .ToList();
         }
 
-        private void RoletkaBarev_SelectionChanged(object sender, System.Windows.Controls.SelectionChangedEventArgs e)
+        private void VycistitOkna(object sender, RoutedEventArgs e)
         {
-            if(sender is ComboBox cb)
-            {
-                UkazkaBarev.Fill = (cb.SelectedItem as Barva).Brush;
-            }
+            RoletkaBarev.SelectedIndex = RoletkaDruh.SelectedIndex = -1;
+            VstupJmeno.Text = VstupVek.Text = string.Empty;
         }
+
+        private void Vytvorit(object sender, RoutedEventArgs e)
+        {
+            Zvire? z = VytvorZvire();
+            if (z != null)
+                Zvirata.Add(VytvorZvire());
+        }
+
+        private Zvire VytvorZvire()
+        {
+            try
+            {
+                string jmeno = VstupJmeno.Text;
+                int vek = int.Parse(VstupVek.Text);
+
+                if (vek <= 0 && vek > 20) throw new Exception("Věk není ve správném formátu");
+                if (string.IsNullOrEmpty(jmeno)) throw new Exception("Jméno chybí");
+
+                string druh = (RoletkaDruh.SelectedItem as ComboBoxItem).Content.ToString();
+                Barva barva = RoletkaBarev.SelectedItem as Barva;
+
+                return VytvorKonkretniZvire(jmeno, vek, druh, barva);
+            }
+            catch (Exception e)
+            {
+                MessageBox.Show(e.Message);
+            }
+            return null;
+        }
+
+        private Zvire VytvorKonkretniZvire(string jmeno, int vek, string druh, Barva barva) => druh.Trim().ToLower() switch
+        {
+            "anakonda" => new Anakonda { Barva = barva, Jmeno = jmeno, Vek = vek },
+            "krokodýl" => new Krokodyl { Barva = barva, Jmeno = jmeno, Vek = vek },
+        };
     }
 }

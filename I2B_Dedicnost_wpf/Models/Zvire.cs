@@ -2,7 +2,7 @@
 {
     public class Zvire
     {
-        private int _hmotnost = 3;
+        protected int _hmotnost = 3;
         public string Jmeno { get; set; }
         public int Vek {  get; set; }
         public Barva Barva { get; set; }
