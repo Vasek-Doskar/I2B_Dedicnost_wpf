@@ -5,9 +5,10 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:I2B_Dedicnost_wpf"
         mc:Ignorable="d"
+        ResizeMode="NoResize"
         Background="Lavender"
-        Title="MainWindow" Height="450" Width="400">
-    <Grid>
+        Title="MainWindow" Height="450" Width="410">
+    <Grid HorizontalAlignment="Left" Width="400">
 
         <ComboBox Name="RoletkaBarev" HorizontalAlignment="Left" Margin="80,27,0,0" VerticalAlignment="Top" Width="120">
 
@@ -24,6 +25,7 @@
         <ComboBox x:Name="RoletkaDruh" HorizontalAlignment="Left" Margin="80,64,0,0" VerticalAlignment="Top" Width="120">
             <ComboBoxItem Content="Anakonda"/>
             <ComboBoxItem Content="Krokodýl"/>
+            <ComboBoxItem Content="Kočička"/>
         </ComboBox>
 
         <TextBox x:Name="VstupJmeno" HorizontalAlignment="Left" Margin="80,100,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="120" Height="22"/>
@@ -35,7 +37,30 @@
 
         <Label Content="Věk:" HorizontalAlignment="Left" Margin="19,134,0,0" VerticalAlignment="Top" />
         <Button Content="Uložit" HorizontalAlignment="Left" Margin="276,27,0,0" VerticalAlignment="Top" Width="88" Click="Vytvorit"/>
-        <Button Content="Vyčistit" HorizontalAlignment="Left" Margin="276,64,0,0" VerticalAlignment="Top" Width="88" Click="VycistitOkna" />
-        <ListView x:Name="LW" Margin="28,189,28,63"/>
+
+        <ListView x:Name="LW" Margin="10,189,10,0" ItemsSource="{Binding Zvirata}" Height="182" VerticalAlignment="Top">
+            <ListView.View>
+                <GridView>
+                    <GridViewColumn Header="Jméno" DisplayMemberBinding="{Binding Path=Jmeno}" Width="60"/>
+                    <GridViewColumn Header="Věk" DisplayMemberBinding="{Binding Path=Vek}" Width="50"/>
+
+                    <GridViewColumn Header="Barva" Width="100">
+                        <GridViewColumn.CellTemplate>
+                            <DataTemplate>
+                                <Rectangle Width="90" Height="20" Stroke="Black" Fill="{Binding Barva.Brush}"/>
+                            </DataTemplate>
+                        </GridViewColumn.CellTemplate>
+                    </GridViewColumn>
+
+                    <GridViewColumn Header="Hmotnost" DisplayMemberBinding="{Binding Path=Hmotnost}" Width="65"/>
+                    <GridViewColumn Header="Druh" DisplayMemberBinding="{Binding Path=Druh}" Width="100"/>
+                </GridView>
+            </ListView.View>
+            <ListView.ContextMenu>
+                <ContextMenu>
+                    <MenuItem Header="Odebrat" Click="Odebrat"/>
+                </ContextMenu>
+            </ListView.ContextMenu>
+        </ListView>
     </Grid>
 </Window>

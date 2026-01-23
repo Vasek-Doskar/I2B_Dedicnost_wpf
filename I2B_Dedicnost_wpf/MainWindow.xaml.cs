@@ -18,8 +18,9 @@ namespace I2B_Dedicnost_wpf
         {
             Zvirata = new();
             InitializeComponent();
+            DataContext = this;
             RoletkaBarev.ItemsSource = VratBarvy();
-            LW.ItemsSource = Zvirata;
+
         }
         private IList<Barva> VratBarvy()
         {
@@ -34,7 +35,7 @@ namespace I2B_Dedicnost_wpf
                 .ToList();
         }
 
-        private void VycistitOkna(object sender, RoutedEventArgs e)
+        private void VycistitOkna()
         {
             RoletkaBarev.SelectedIndex = RoletkaDruh.SelectedIndex = -1;
             VstupJmeno.Text = VstupVek.Text = string.Empty;
@@ -44,7 +45,10 @@ namespace I2B_Dedicnost_wpf
         {
             Zvire? z = VytvorZvire();
             if (z != null)
+            {
                 Zvirata.Add(VytvorZvire());
+                VycistitOkna();
+            }
         }
 
         private Zvire VytvorZvire()
@@ -73,6 +77,16 @@ namespace I2B_Dedicnost_wpf
         {
             "anakonda" => new Anakonda { Barva = barva, Jmeno = jmeno, Vek = vek },
             "krokodýl" => new Krokodyl { Barva = barva, Jmeno = jmeno, Vek = vek },
+            "kočička" => new Kocicka { Barva = barva, Jmeno = jmeno, Vek = vek },
         };
+
+        private void Odebrat(object sender, RoutedEventArgs e)
+        {
+            Zvire? vybrane = LW.SelectedItem as Zvire;
+            if (vybrane != null)
+            {
+                Zvirata.Remove(vybrane);
+            }
+        }
     }
 }

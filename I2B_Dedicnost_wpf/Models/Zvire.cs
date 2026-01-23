@@ -7,6 +7,8 @@
         public int Vek {  get; set; }
         public Barva Barva { get; set; }
 
+        public string Druh => GetType().Name;
+
         public int Hmotnost => _hmotnost; // { get {return _hmotnost}; }
 
         public virtual string VydejZvuk()

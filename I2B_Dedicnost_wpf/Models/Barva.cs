@@ -8,5 +8,10 @@ namespace I2B_Dedicnost_wpf.Models
         public string Nazev { get; set; }
         public Color Color { get; set; }
         public Brush Brush => new SolidColorBrush(Color);
+
+        public override string? ToString()
+        {
+            return Nazev;
+        }
     }
 }
